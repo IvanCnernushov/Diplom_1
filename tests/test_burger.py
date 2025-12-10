@@ -4,7 +4,7 @@ from praktikum.burger import Burger
 from praktikum.bun import Bun
 from praktikum.ingredient import Ingredient
 from praktikum.ingredient_types import INGREDIENT_TYPE_SAUCE, INGREDIENT_TYPE_FILLING
-
+from tests.burger_data import PRICE_TEST_DATA, RECEIPT_TEST_DATA
 
 class TestBurger:
 
@@ -52,12 +52,10 @@ class TestBurger:
         assert burger.ingredients[1] == mock_ingredient3
         assert burger.ingredients[2] == mock_ingredient1
 
-    @pytest.mark.parametrize("bun_price,ingredients_prices,expected", [
-        (100, [50, 75], 325),  
-        (0, [10, 20], 30),     
-        (50, [], 100),         
-        (200, [150], 550),     
-    ])
+    @pytest.mark.parametrize(
+        "bun_price, ingredients_prices, expected",
+        PRICE_TEST_DATA
+    )
     def test_get_price_with_parametrization(self, bun_price, ingredients_prices, expected):
         burger = Burger()
         mock_bun = Mock()
@@ -91,12 +89,10 @@ class TestBurger:
         
         assert burger.get_price() == 325  
 
-    @pytest.mark.parametrize("bun_name,ingredient_types,ingredient_names,expected_patterns", [
-        ("black bun", [INGREDIENT_TYPE_SAUCE, INGREDIENT_TYPE_FILLING], ["hot sauce", "cutlet"], 
-         ["(==== black bun ====)", "= sauce hot sauce =", "= filling cutlet =", "Price:"]),
-        ("white bun", [INGREDIENT_TYPE_SAUCE], ["sour cream"], 
-         ["(==== white bun ====)", "= sauce sour cream =", "Price:"]),
-    ])
+    @pytest.mark.parametrize(
+        "bun_name, ingredient_types, ingredient_names, expected_patterns",
+        RECEIPT_TEST_DATA
+    )
     def test_get_receipt_with_parametrization(self, bun_name, ingredient_types, ingredient_names, expected_patterns):
         burger = Burger()
         mock_bun = Mock()

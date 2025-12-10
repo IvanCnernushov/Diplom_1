@@ -40,3 +40,4 @@ Coverage HTML written to dir htmlcov
 
 
 ============================= 12 passed in 0.33s ==============================
+# Diplom_2
